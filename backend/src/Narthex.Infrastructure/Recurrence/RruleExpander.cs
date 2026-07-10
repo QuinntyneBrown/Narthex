@@ -95,6 +95,44 @@ public sealed class RruleExpander : IRruleExpander
         }
     }
 
+    /// <summary>Parses the weekdays named by a rule's <c>BYDAY</c> part; empty when the rule has no BYDAY.</summary>
+    private static HashSet<IsoDayOfWeek> ParseByDay(string pattern)
+    {
+        var days = new HashSet<IsoDayOfWeek>();
+        foreach (var part in pattern.Split(';'))
+        {
+            if (!part.StartsWith("BYDAY=", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            foreach (var token in part["BYDAY=".Length..]
+                         .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                // Tokens may carry an ordinal prefix (e.g. "2MO"); the trailing two letters are the weekday.
+                var code = new string(token.Where(char.IsLetter).ToArray()).ToUpperInvariant();
+                var day = code switch
+                {
+                    "MO" => IsoDayOfWeek.Monday,
+                    "TU" => IsoDayOfWeek.Tuesday,
+                    "WE" => IsoDayOfWeek.Wednesday,
+                    "TH" => IsoDayOfWeek.Thursday,
+                    "FR" => IsoDayOfWeek.Friday,
+                    "SA" => IsoDayOfWeek.Saturday,
+                    "SU" => IsoDayOfWeek.Sunday,
+                    _ => (IsoDayOfWeek?)null,
+                };
+
+                if (day is not null)
+                {
+                    days.Add(day.Value);
+                }
+            }
+        }
+
+        return days;
+    }
+
     /// <summary>Pulls the RRULE pattern out of a bare pattern, an <c>RRULE:</c> line, or a DTSTART+RRULE blob.</summary>
     private static string? ExtractPattern(string recurrence)
     {
