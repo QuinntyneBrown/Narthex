@@ -80,7 +80,7 @@ public sealed class PostgresFixture : IAsyncLifetime
         AppConnectionString = BuildConnectionString(AdminConnectionString, AppRole, AppPassword);
         SystemConnectionString = BuildConnectionString(AdminConnectionString, SystemRole, SystemPassword);
 
-        Factory = new NarthexApiFactory(AppConnectionString);
+        Factory = new NarthexApiFactory(AppConnectionString, SystemConnectionString);
     }
 
     public async Task DisposeAsync()

@@ -43,19 +43,31 @@ public sealed class RruleExpander : IRruleExpander
         };
         calendarEvent.RecurrenceRules.Add(new RecurrencePattern(pattern));
 
-        // Query a day past the window and clip by date ourselves, so boundary inclusivity is not Ical.Net's call.
-        var searchStart = new DateTime(windowStart.Year, windowStart.Month, windowStart.Day, 0, 0, 0, DateTimeKind.Unspecified);
+        // Two Ical.Net behaviours are compensated here so its output maps cleanly onto our semantics:
+        //  - GetOccurrences treats the start boundary as exclusive, so an occurrence landing exactly on
+        //    windowStart is dropped — search from a day earlier and clip by date ourselves.
+        //  - It force-includes the DTSTART instance even when off-pattern (e.g. a Monday first date for a
+        //    "weekly on Wednesday" rule), so we drop any date whose weekday is not in the rule's BYDAY set.
+        var searchStart = new DateTime(windowStart.Year, windowStart.Month, windowStart.Day, 0, 0, 0, DateTimeKind.Unspecified).AddDays(-1);
         var searchEnd = new DateTime(windowEnd.Year, windowEnd.Month, windowEnd.Day, 0, 0, 0, DateTimeKind.Unspecified).AddDays(1);
+        var allowedDays = ParseByDay(pattern);
 
         var dates = new SortedSet<LocalDate>();
         foreach (var occurrence in calendarEvent.GetOccurrences(searchStart, searchEnd))
         {
             var value = occurrence.Period.StartTime.Value;
             var date = new LocalDate(value.Year, value.Month, value.Day);
-            if (date >= windowStart && date <= windowEnd)
+            if (date < windowStart || date > windowEnd)
             {
-                dates.Add(date);
+                continue;
             }
+
+            if (allowedDays.Count > 0 && !allowedDays.Contains(date.DayOfWeek))
+            {
+                continue;
+            }
+
+            dates.Add(date);
         }
 
         return dates.ToList();
