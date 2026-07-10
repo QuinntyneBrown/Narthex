@@ -1,0 +1,30 @@
+<div
+  class="otp-input"
+  role="group"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-describedby]="describedBy()"
+  [attr.data-testid]="idPrefix()"
+>
+  @for (i of indexes(); track i) {
+    <input
+      #box
+      class="otp-input__box"
+      type="text"
+      [id]="idPrefix() + '-' + (i + 1)"
+      [name]="'digit' + (i + 1)"
+      [value]="digits()[i]"
+      [disabled]="disabled()"
+      [attr.data-testid]="idPrefix() + '-' + (i + 1)"
+      inputmode="numeric"
+      pattern="[0-9]"
+      maxlength="1"
+      required
+      [attr.aria-label]="'Digit ' + (i + 1) + ' of ' + length()"
+      [attr.autocomplete]="i === 0 ? 'one-time-code' : 'off'"
+      (input)="onInput(i, $event)"
+      (keydown)="onKeydown(i, $event)"
+      (paste)="onPaste($event)"
+      (blur)="onBlur()"
+    />
+  }
+</div>

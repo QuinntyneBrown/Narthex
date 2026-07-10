@@ -1,0 +1,108 @@
+// Form-field block, ported from the mock `.field`/`.input`/`.label` family and
+// restructured as BEM. One block, `.field`, with element parts and a `--invalid`
+// modifier that pairs with the control's own invalid state.
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field + .field {
+  margin-top: 17px;
+}
+
+.field__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.82rem;
+  font-weight: 740;
+}
+
+.field__optional {
+  color: var(--subtle);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.field__control {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  padding: 10px 12px;
+  box-shadow: inset 0 1px 1px rgba(43, 24, 48, 0.03);
+}
+
+.field__control:not(textarea) {
+  height: 43px;
+}
+
+.field__control::placeholder {
+  color: #a29a9f;
+}
+
+.field__control:hover {
+  border-color: #ac9ea7;
+}
+
+.field__control:focus {
+  border-color: var(--plum-700);
+  outline: 3px solid rgba(90, 55, 99, 0.11);
+}
+
+.field__control--invalid,
+.field__control.ng-invalid.ng-touched {
+  border-color: var(--red);
+}
+
+.field__control--textarea {
+  min-height: 118px;
+  height: auto;
+  resize: vertical;
+}
+
+.field__help {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--red-dark);
+  font-size: 0.74rem;
+  font-weight: 650;
+}
+
+.field__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+// Checkbox block.
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--ink);
+  font-size: 0.83rem;
+}
+
+.checkbox__input {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+  accent-color: var(--plum-800);
+}
+
+@media (max-width: 760px) {
+  .field__row {
+    grid-template-columns: 1fr;
+  }
+}

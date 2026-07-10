@@ -1,0 +1,59 @@
+// Topbar block, ported from the mock `.topbar` / `.breadcrumb` / `.privacy-pill`
+// rules and restructured as BEM.
+.topbar {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 253, 250, 0.88);
+  padding: 12px clamp(20px, 4vw, 52px);
+  backdrop-filter: blur(12px);
+}
+
+.topbar__breadcrumb {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.topbar__breadcrumb strong {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.privacy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #c9d9d0;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: #365144;
+  padding: 6px 10px;
+  font-size: 0.74rem;
+  font-weight: 650;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    min-height: 57px;
+    padding: 9px 16px;
+  }
+
+  .privacy-pill__label {
+    display: none;
+  }
+}

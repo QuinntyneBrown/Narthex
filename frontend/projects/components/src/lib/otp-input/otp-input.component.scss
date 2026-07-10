@@ -1,0 +1,40 @@
+// OTP input block, ported from the mock `.otp-row` / `.otp` rules and expressed
+// as BEM. Six equal columns of tall serif digit boxes.
+.otp-input {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.otp-input__box {
+  width: 100%;
+  height: 54px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.otp-input__box:focus {
+  border-color: var(--plum-700);
+  outline: 3px solid rgba(90, 55, 99, 0.11);
+}
+
+.otp-input__box:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 420px) {
+  .otp-input {
+    gap: 5px;
+  }
+
+  .otp-input__box {
+    height: 48px;
+    font-size: 1.2rem;
+  }
+}

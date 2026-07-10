@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.group-created {
+  width: min(850px, 100%);
+}
+
+.group-created__invite-title {
+  margin-top: 12px;
+}
+
+.group-created__copy {
+  display: block;
+  margin: 18px 0 12px;
+}
+
+.group-created__list {
+  display: grid;
+  margin-top: 4px;
+}
+
+.group-created__row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+.group-created__row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.group-created__row strong,
+.group-created__row span {
+  display: block;
+}

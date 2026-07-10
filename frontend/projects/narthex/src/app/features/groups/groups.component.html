@@ -1,0 +1,82 @@
+<header class="page-header">
+  <div class="page-header__copy">
+    <div class="eyebrow">Northwind Aerospace workspace</div>
+    <h1>Your groups</h1>
+    <p>
+      The groups you have joined at your verified workplace. Every group is
+      unlisted and joined through a private invite link.
+    </p>
+  </div>
+  <div class="page-header__actions">
+    <a class="button button--primary" routerLink="/groups/new" data-testid="create-group">
+      Create a group
+      <nrx-icon class="button__icon" name="plus" size="sm" />
+    </a>
+  </div>
+</header>
+
+<nrx-banner kind="sage" heading="A workspace is a boundary, not an employer account">
+  Your employer cannot administer this workspace, inspect membership, or receive
+  reports. Verification only keeps each group inside one workplace.
+</nrx-banner>
+
+@if (loading()) {
+  <p class="groups__status muted" role="status">Loading your groups…</p>
+} @else {
+  @if (failed()) {
+    <nrx-banner kind="error" heading="We couldn't load your groups">
+      Please check your connection and try again.
+    </nrx-banner>
+  }
+
+  @if (hasGroups()) {
+    <section class="groups__grid" aria-label="Your groups" data-testid="groups-list">
+      @for (group of items(); track group.groupId) {
+        <article class="card card--pad groups__card">
+          <div class="cluster cluster--between">
+            <span class="badge badge--plum">Unlisted</span>
+            <span
+              class="badge"
+              [class.badge--plum]="group.role === GroupRole.Steward"
+              [class.badge--sage]="group.role === GroupRole.Member"
+            >
+              {{ group.role }}
+            </span>
+          </div>
+          <h3 class="groups__card-title">{{ group.name }}</h3>
+          @if (group.nextOccurrence) {
+            <p class="muted text-small">Next: {{ group.nextOccurrence.localLabel }}</p>
+          } @else {
+            <p class="muted text-small">No upcoming gatherings yet</p>
+          }
+          <a
+            class="button button--primary groups__card-open"
+            [routerLink]="['/groups', group.groupId]"
+          >
+            Open group
+            <nrx-icon class="button__icon" name="arrow" size="sm" />
+          </a>
+        </article>
+      }
+    </section>
+  } @else if (!failed()) {
+    <div class="card groups__panel">
+      <div class="empty-state">
+        <div class="empty-state__content">
+          <div class="empty-state__icon">
+            <nrx-icon name="grid" size="lg" />
+          </div>
+          <h2>No groups yet</h2>
+          <p>
+            A group joins this list only after you accept its rotating invitation
+            link. There is no workplace directory to browse.
+          </p>
+          <a class="button button--primary" routerLink="/groups/new">
+            Create a group
+            <nrx-icon class="button__icon" name="plus" size="sm" />
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+}

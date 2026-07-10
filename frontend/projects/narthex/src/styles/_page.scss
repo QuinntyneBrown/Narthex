@@ -1,0 +1,73 @@
+// Page-header and empty-state blocks, ported from the mock `.page-header` and
+// `.empty-state` rules and restructured as BEM. Global so every routed feature
+// page — including the Week-1 placeholders — shares the same page chrome.
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.page-header__copy {
+  max-width: 710px;
+}
+
+.page-header__copy p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.page-header__actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.empty-state {
+  display: grid;
+  min-height: 290px;
+  place-items: center;
+  padding: 42px 22px;
+  text-align: center;
+}
+
+.empty-state__content {
+  max-width: 430px;
+}
+
+.empty-state__icon {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  border-radius: 20px 20px 7px 7px;
+  background: var(--plum-100);
+  color: var(--plum-700);
+  margin: 0 auto 17px;
+}
+
+.empty-state__content h2 {
+  margin-bottom: 8px;
+}
+
+.empty-state__content p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+@media (max-width: 760px) {
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 22px;
+  }
+
+  .page-header__actions {
+    width: 100%;
+  }
+}

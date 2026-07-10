@@ -1,0 +1,38 @@
+# .NET build output
+**/bin/
+**/obj/
+**/TestResults/
+*.user
+*.suo
+
+# Node and frontend build output
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+**/.cache/
+
+# Test output
+**/test-results/
+**/playwright-report/
+**/blob-report/
+**/__screenshots__/
+
+# Editors and operating systems
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.snk
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*~

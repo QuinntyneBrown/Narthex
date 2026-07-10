@@ -1,0 +1,6 @@
+// Layout chrome (`.auth-shell`, `.auth-shell__main`, `.auth-shell__panel`) lives
+// in the global styles/_auth.scss partial so it can style the routed page content
+// projected through the outlet. Nothing component-scoped is needed here.
+:host {
+  display: block;
+}

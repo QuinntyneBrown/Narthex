@@ -1,0 +1,72 @@
+@if (overview(); as group) {
+  <header class="page-header">
+    <div class="page-header__copy">
+      <div class="eyebrow">Northwind Aerospace</div>
+      <h1>{{ group.name }}</h1>
+      <p>Here is what is happening in your group.</p>
+    </div>
+    <div class="page-header__actions">
+      <a class="button button--primary" [routerLink]="['/groups', group.groupId, 'gatherings']">
+        <nrx-icon class="button__icon" name="calendar" size="sm" />
+        View schedule
+      </a>
+    </div>
+  </header>
+
+  <div class="overview__grid">
+    <section class="card card--pad-lg card--accent" aria-labelledby="next-gathering-title">
+      <span class="badge badge--clay">Next gathering</span>
+      <h2 id="next-gathering-title" class="overview__next-title">{{ group.name }}</h2>
+      @if (group.nextOccurrence; as next) {
+        <p class="muted">{{ next.localLabel }}</p>
+        <a class="button overview__view" [routerLink]="['/occurrences', next.occurrenceId]">
+          View occurrence
+          <nrx-icon class="button__icon" name="arrow" size="sm" />
+        </a>
+      } @else {
+        <p class="muted">No upcoming gatherings are scheduled yet.</p>
+      }
+    </section>
+
+    <aside class="overview__aside">
+      <section class="card card--pad">
+        <span class="badge badge--sage" data-testid="attending-count">
+          {{ group.attendingCount }} attending
+        </span>
+        <h2 class="overview__aside-title">You will not arrive alone.</h2>
+        <p class="muted text-small">
+          {{ group.attendingCount }} member(s) have RSVP'd attending for the next
+          gathering.
+        </p>
+      </section>
+    </aside>
+  </div>
+
+  @if (group.recentCancellation; as cancellation) {
+    <section class="card card--pad overview__cancellation" aria-labelledby="cancellation-title">
+      <h2 id="cancellation-title">Recent cancellation</h2>
+      <nrx-banner
+        class="overview__cancellation-banner"
+        kind="warning"
+        icon="info"
+        [heading]="cancellation.localLabel"
+      >
+        {{ cancellation.note }}
+      </nrx-banner>
+    </section>
+  }
+} @else {
+  <header class="page-header">
+    <div class="page-header__copy">
+      <div class="eyebrow">Narthex</div>
+      <h1>This page isn't available</h1>
+      <p>
+        You may not have access, or the content may no longer be available.
+        Return to your groups.
+      </p>
+    </div>
+  </header>
+  <div class="page-header__actions">
+    <a class="button button--primary" routerLink="/groups">Back to your groups</a>
+  </div>
+}

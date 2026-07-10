@@ -1,0 +1,93 @@
+// Layout primitives ported from the mock's utility classes, expressed as BEM
+// blocks with modifier classes. These carry no element selectors — each is a
+// standalone layout block reused across pages.
+
+.page {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 42px clamp(20px, 4vw, 52px) 80px;
+}
+
+.page--narrow {
+  width: min(850px, 100%);
+}
+
+.stack {
+  display: grid;
+  gap: 14px;
+}
+
+.stack--lg {
+  gap: 24px;
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.cluster--between {
+  justify-content: space-between;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 7px 0;
+}
+
+// Text tone helpers (single-class blocks).
+.muted {
+  color: var(--muted);
+}
+
+.subtle {
+  color: var(--subtle);
+}
+
+.text-small {
+  font-size: 0.82rem;
+}
+
+.text-tiny {
+  font-size: 0.72rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--clay-dark);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 30px 16px 55px;
+  }
+
+  .grid--two,
+  .grid--three {
+    grid-template-columns: 1fr;
+  }
+}

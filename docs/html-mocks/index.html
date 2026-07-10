@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MVP-scoped HTML mock catalog for the Narthex product requirements document">
+  <title>Narthex HTML mocks — MVP catalog</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Skip to mock catalog</a>
+  <main class="catalog">
+    <header class="catalog-hero">
+      <nav class="catalog-nav" aria-label="Catalog resources">
+        <a class="brand" href="index.html" aria-label="Narthex mock catalog home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">Narthex</span></a>
+        <div class="catalog-meta"><a class="badge clay" href="README.md">Implementation notes</a><a class="badge" href="../narthex-prd.md">Source PRD · v0.1</a></div>
+      </nav>
+      <div class="catalog-hero-copy">
+        <div class="eyebrow" style="color:#e1a57c">HTML experience map · MVP scope</div>
+        <h1>Every threshold and gathering in the slim MVP.</h1>
+        <p>A linked, responsive mock set for the MVP defined in <code>docs/specs/</code> (PRD milestones M0 + M1): identity, workspace verification, groups, invites, roles, recurring gatherings, RSVP, and reminders. Deferred features carry no mocks.</p>
+      </div>
+    </header>
+
+    <div class="catalog-main" id="catalog">
+      <section class="catalog-summary" aria-label="Catalog summary">
+        <div class="summary-card"><strong>34</strong><span>linked mock screens</span></div>
+        <div class="summary-card"><strong>8</strong><span>focused dialogs</span></div>
+        <div class="summary-card"><strong>6</strong><span>state & error boards</span></div>
+        <div class="summary-card"><strong>M0+M1</strong><span>MVP scope mapped</span></div>
+      </section>
+
+      <section class="card card-pad-lg" aria-labelledby="tour-heading">
+        <div class="grid main-aside">
+          <div>
+            <div class="eyebrow">Suggested review path</div>
+            <h2 id="tour-heading">Walk the first five minutes</h2>
+            <p class="muted">Start with personal sign-in, verify a workplace without retaining the address, create an unlisted group, schedule Morning Prayer, and share the rotating invite.</p>
+            <div class="cluster" style="margin-top:18px"><a class="btn primary" href="auth-welcome.html">Begin onboarding tour</a><a class="btn" href="#coverage">Review MVP coverage</a></div>
+          </div>
+          <div class="banner sage"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div class="banner-copy"><strong>Guardrail built into every screen</strong><p>No employer console, corporate SSO, workplace notification delivery, cross-workplace directory, or RSVP “Maybe.” All groups are unlisted.</p></div></div>
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="entry-heading">
+        <div class="catalog-section-head"><div><div class="eyebrow">01 · Entry</div><h2 id="entry-heading">Identity, verification & workspace</h2></div><p>§§5.1–5.2, 7.2, 8 · 7 screens</p></div>
+        <div class="screen-grid">
+          <a class="screen-card" href="auth-welcome.html"><div><span class="screen-number">01.01 · VISITOR</span><h3>Personal sign-in</h3><p>Email one-time passcode entry with explicit “no corporate SSO” privacy framing.</p></div><div class="screen-card-foot"><span>Happy-path start</span><span>→</span></div></a>
+          <a class="screen-card" href="auth-sign-in-code.html"><div><span class="screen-number">01.02 · VISITOR</span><h3>Sign-in code</h3><p>Six-digit personal-account OTP, masked destination, cooldown, and account distinction.</p></div><div class="screen-card-foot"><span>OTP ceremony</span><span>→</span></div></a>
+          <a class="screen-card" href="onboarding-work-email.html"><div><span class="screen-number">01.03 · ONBOARDING</span><h3>Workplace proof</h3><p>Explains why a work address is needed, why it is temporary, and what survives.</p></div><div class="screen-card-foot"><span>Work address entry</span><span>→</span></div></a>
+          <a class="screen-card" href="onboarding-work-code.html"><div><span class="screen-number">01.04 · ONBOARDING</span><h3>Workplace code</h3><p>Separate verification ceremony with immediate plaintext-address disposal promise.</p></div><div class="screen-card-foot"><span>Implicit workspace</span><span>→</span></div></a>
+          <a class="screen-card" href="onboarding-profile-consent.html"><div><span class="screen-number">01.05 · ONBOARDING</span><h3>Profile & express consent</h3><p>Purpose-limited consent, display name, timezone, and personal notification channel.</p></div><div class="screen-card-foot"><span>GDPR Art. 9 / PIPEDA</span><span>→</span></div></a>
+          <a class="screen-card" href="invite-preview.html"><div><span class="screen-number">01.06 · INVITE</span><h3>Safe invite preview</h3><p>A minimal pre-membership preview that preserves the token through verification.</p></div><div class="screen-card-foot"><span>Daniel’s entry path</span><span>→</span></div></a>
+          <a class="screen-card" href="workspace-groups.html"><div><span class="screen-number">01.07 · WORKSPACE</span><h3>Your groups</h3><p>Joined groups reached through private invite links. No workplace directory exists.</p></div><div class="screen-card-foot"><span>Authenticated landing</span><span>→</span></div></a>
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="core-heading">
+        <div class="catalog-section-head"><div><div class="eyebrow">02 · Core experience</div><h2 id="core-heading">Groups & gatherings</h2></div><p>§§6.1–6.2 · 8 screens</p></div>
+        <div class="screen-grid">
+          <a class="screen-card" href="create-group.html"><div><span class="screen-number">02.01 · STEWARD SETUP</span><h3>Create a group</h3><p>Name, IANA timezone, always-unlisted framing, and optional first gathering.</p></div><div class="screen-card-foot"><span>Unlisted, always</span><span>→</span></div></a>
+          <a class="screen-card" href="group-created.html"><div><span class="screen-number">02.02 · SUCCESS</span><h3>Group created</h3><p>Steward role, rotating invite, and confirmation of the optional first schedule.</p></div><div class="screen-card-foot"><span>Under five minutes</span><span>→</span></div></a>
+          <a class="screen-card" href="group-overview.html"><div><span class="screen-number">02.03 · GROUP</span><h3>Group overview</h3><p>Next local occurrence, RSVP, cancellations, and quiet utility for the median member.</p></div><div class="screen-card-foot"><span>Member home</span><span>→</span></div></a>
+          <a class="screen-card" href="gatherings.html"><div><span class="screen-number">02.04 · SCHEDULE</span><h3>Gathering schedule</h3><p>Materialized occurrences, cancellation state, rolling horizon, and local dates.</p></div><div class="screen-card-foot"><span>Stable occurrences</span><span>→</span></div></a>
+          <a class="screen-card" href="create-gathering.html"><div><span class="screen-number">02.05 · STEWARD</span><h3>Schedule Morning Prayer</h3><p>Exact PRD form: recurrence, wall-clock time, IANA zone, duration, and location type.</p></div><div class="screen-card-foot"><span>DST-safe authoring</span><span>→</span></div></a>
+          <a class="screen-card" href="occurrence-detail.html"><div><span class="screen-number">02.06 · OCCURRENCE</span><h3>Occurrence & RSVP</h3><p>Attending, Not attending, and No response—never a “Maybe.”</p></div><div class="screen-card-foot"><span>Friday at 7:40</span><span>→</span></div></a>
+          <a class="screen-card" href="members.html"><div><span class="screen-number">02.07 · STEWARD</span><h3>Members & roles</h3><p>Only Member and Steward, with succession-safe management actions.</p></div><div class="screen-card-foot"><span>Last steward invariant</span><span>→</span></div></a>
+          <a class="screen-card" href="group-settings.html"><div><span class="screen-number">02.08 · STEWARD</span><h3>Group settings</h3><p>Name, timezone, and rotating invite. No visibility control exists in the MVP.</p></div><div class="screen-card-foot"><span>No workspace admin</span><span>→</span></div></a>
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="account-heading">
+        <div class="catalog-section-head"><div><div class="eyebrow">03 · Account</div><h2 id="account-heading">Personal settings & delivery artifacts</h2></div><p>§§5.2, 6.2, 8 · 4 screens</p></div>
+        <div class="screen-grid">
+          <a class="screen-card" href="profile-settings.html"><div><span class="screen-number">03.01 · PROFILE</span><h3>Personal profile</h3><p>Display name, timezone, personal identity, domain-only workplace proof, and group-scoped roles.</p></div><div class="screen-card-foot"><span>Minimal profile data</span><span>→</span></div></a>
+          <a class="screen-card" href="notification-settings.html"><div><span class="screen-number">03.02 · REMINDERS</span><h3>Notification settings</h3><p>Personal email channel, T−15m on by default, T−12h off by default.</p></div><div class="screen-card-foot"><span>Never work email</span><span>→</span></div></a>
+          <a class="screen-card" href="notification-previews.html"><div><span class="screen-number">03.03 · ARTIFACTS</span><h3>Email previews</h3><p>T−15m and T−12h reminder emails and the cancellation update.</p></div><div class="screen-card-foot"><span>Delivery examples</span><span>→</span></div></a>
+          <a class="screen-card" href="privacy-settings.html"><div><span class="screen-number">03.04 · PRIVACY</span><h3>Consent & data controls</h3><p>Workplace proof, data residency, consent record, and erasure entry.</p></div><div class="screen-card-foot"><span>Purpose-limited</span><span>→</span></div></a>
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="dialogs-heading">
+        <div class="catalog-section-head"><div><div class="eyebrow">04 · Focused decisions</div><h2 id="dialogs-heading">Dialogs & confirmations</h2></div><p>8 screens</p></div>
+        <div class="screen-grid">
+          <a class="screen-card" href="dialog-share-invite.html"><div><span class="screen-number">04.01 · INVITE</span><h3>Share invite</h3><p>Copy a rotating link through a personal channel without recipient tracking.</p></div><div class="screen-card-foot"><span>Safe sharing</span><span>→</span></div></a>
+          <a class="screen-card" href="dialog-rotate-invite.html"><div><span class="screen-number">04.02 · CONFIRM</span><h3>Rotate invite link</h3><p>Prior-link invalidation and a deliberate destructive step.</p></div><div class="screen-card-foot"><span>Steward action</span><span>→</span></div></a>
+          <a class="screen-card" href="dialog-promote-member.html"><div><span class="screen-number">04.03 · ROLE</span><h3>Promote steward</h3><p>Authority-change confirmation with no extra role hierarchy.</p></div><div class="screen-card-foot"><span>Succession</span><span>→</span></div></a>
+          <a class="screen-card" href="dialog-remove-member.html"><div><span class="screen-number">04.04 · MEMBERSHIP</span><h3>Remove member</h3><p>Access impact and privacy-safe authority change.</p></div><div class="screen-card-foot"><span>Revocation</span><span>→</span></div></a>
+          <a class="screen-card" href="dialog-leave-group.html"><div><span class="screen-number">04.05 · MEMBERSHIP</span><h3>Leave group</h3><p>Regular departure when another steward remains.</p></div><div class="screen-card-foot"><span>Member action</span><span>→</span></div></a>
+          <a class="screen-card" href="dialog-last-steward.html"><div><span class="screen-number">04.06 · INVARIANT</span><h3>Last steward blocked</h3><p>Successor promotion required before leave or erasure.</p></div><div class="screen-card-foot"><span>Continuity guard</span><span>→</span></div></a>
+          <a class="screen-card" href="dialog-cancel-occurrence.html"><div><span class="screen-number">04.07 · GATHERING</span><h3>Cancel one occurrence</h3><p>Required note and explicit protection of the recurring series.</p></div><div class="screen-card-foot"><span>Friday only</span><span>→</span></div></a>
+          <a class="screen-card" href="dialog-delete-account.html"><div><span class="screen-number">04.08 · ERASURE</span><h3>Erase account</h3><p>GDPR erasure consequences with last-steward safeguard.</p></div><div class="screen-card-foot"><span>Destructive action</span><span>→</span></div></a>
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="states-heading">
+        <div class="catalog-section-head"><div><div class="eyebrow">05 · Resilience</div><h2 id="states-heading">Errors, empty states & lifecycle boards</h2></div><p>6 screens</p></div>
+        <div class="screen-grid">
+          <a class="screen-card" href="state-auth-errors.html"><div><span class="screen-number">05.01 · OTP</span><h3>Authentication errors</h3><p>Invalid, expired, used, cooldown, rate-limit, and duplicate-account states.</p></div><div class="screen-card-foot"><span>Accessible errors</span><span>→</span></div></a>
+          <a class="screen-card" href="state-invite-errors.html"><div><span class="screen-number">05.02 · INVITE</span><h3>Invite errors</h3><p>Rotated, wrong workplace, already joined, and membership-changed states.</p></div><div class="screen-card-foot"><span>Safe disclosure</span><span>→</span></div></a>
+          <a class="screen-card" href="state-form-errors.html"><div><span class="screen-number">05.03 · VALIDATION</span><h3>Form validation</h3><p>Group, recurrence, location, and cancellation examples with decided DST policy.</p></div><div class="screen-card-foot"><span>Error summary</span><span>→</span></div></a>
+          <a class="screen-card" href="state-access-errors.html"><div><span class="screen-number">05.04 · AUTHORIZATION</span><h3>Access boundaries</h3><p>Steward-only, removed member, verification required, and generic unavailable.</p></div><div class="screen-card-foot"><span>No existence leaks</span><span>→</span></div></a>
+          <a class="screen-card" href="state-system-errors.html"><div><span class="screen-number">05.05 · SYSTEM</span><h3>Offline & service states</h3><p>Loading, retry, session expiry, conflict, and safe unexpected-error copy.</p></div><div class="screen-card-foot"><span>Recoverable paths</span><span>→</span></div></a>
+          <a class="screen-card" href="state-content-lifecycle.html"><div><span class="screen-number">05.06 · LIFECYCLE</span><h3>Cancelled, past & erased</h3><p>Occurrence cancellation, past gathering, account erasure, and true empty states.</p></div><div class="screen-card-foot"><span>Retention made visible</span><span>→</span></div></a>
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="decisions-heading">
+        <div class="catalog-section-head"><div><div class="eyebrow">06 · Decisions</div><h2 id="decisions-heading">Product-decision record</h2></div><p>docs/specs D1–D6 + §11 · 1 screen</p></div>
+        <div class="screen-grid">
+          <a class="screen-card" href="product-decisions.html"><div><span class="screen-number">06.01 · RECORD</span><h3>Decided & still open</h3><p>DST resolution, naming, RSVP reset, reminder audience, and unlisted-only are decided; re-verification and inactive stewards remain open.</p></div><div class="screen-card-foot"><span>Annotated record</span><span>→</span></div></a>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="coverage" aria-labelledby="coverage-heading">
+        <div class="catalog-section-head"><div><div class="eyebrow">Coverage matrix</div><h2 id="coverage-heading">MVP requirement → review evidence</h2></div><p>See README for the exhaustive file-by-file matrix</p></div>
+        <div class="card card-pad">
+          <div class="coverage-list">
+            <div class="coverage-row"><strong>§5.2</strong><span>Separate workplace proof and personal delivery</span><span>Work OTP, profile, reminders, privacy explanations</span><span class="status success">Covered</span></div>
+            <div class="coverage-row"><strong>§5.3</strong><span>Unlisted only in MVP; no discovery surface</span><span>Create/settings banners, invite-only groups list</span><span class="status success">Covered</span></div>
+            <div class="coverage-row"><strong>§6.1</strong><span>Groups, two roles, invites, succession</span><span>Creation, members, role and last-steward dialogs</span><span class="status success">Covered</span></div>
+            <div class="coverage-row"><strong>§6.2</strong><span>Recurrence, local time, RSVP, reminders</span><span>Schedule, occurrence, delivery previews</span><span class="status success">Covered</span></div>
+            <div class="coverage-row"><strong>§7.2–7.3</strong><span>Private identity and tenant isolation</span><span>Auth, invite, access and safe-unavailable states</span><span class="status success">Covered</span></div>
+            <div class="coverage-row"><strong>§8</strong><span>Consent, privacy, erasure, WCAG 2.2 AA</span><span>Onboarding, data controls and semantic patterns</span><span class="status success">Covered</span></div>
+            <div class="coverage-row"><strong>§6.3–6.4, M2–M4</strong><span>Prayer requests, announcements, presence, discovery</span><span>Deferred — no mocks by design; see docs/specs/L1.md</span><span class="status warning">Deferred</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card dark card-pad-lg" style="margin-top:45px">
+        <div class="grid main-aside"><div><div class="eyebrow" style="color:#e1a57c">Review notes</div><h2>Built to match the MVP spec.</h2><p class="muted">Each file works directly from disk, shares one responsive visual system, includes keyboard focus treatment, and links back to this catalog. Deferred features are absent rather than half-drawn; decided behavior cites docs/specs/L2.md.</p></div><div class="cluster"><a class="btn clay" href="README.md">Read coverage notes</a><a class="btn" href="../narthex-prd.md">Open source PRD</a></div></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

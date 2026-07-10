@@ -1,0 +1,78 @@
+<div class="eyebrow">Private workplace verification</div>
+<h1>Which workplace do you belong to?</h1>
+<p class="auth-lede">
+  A one-time code proves your workplace domain so Narthex can keep group
+  discovery within that workplace.
+</p>
+
+<nrx-onboarding-steps [current]="2" />
+
+<nrx-banner kind="sage" heading="Your work address is a key, not a channel">
+  After verification, Narthex stores the workspace and a salted hash—not the
+  plaintext address. We never send group notifications to work email.
+</nrx-banner>
+
+<form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="field">
+    <label class="field__label" for="work-email">Work email address</label>
+    <input
+      class="field__control"
+      id="work-email"
+      type="email"
+      formControlName="workEmail"
+      autocomplete="email"
+      placeholder="you@northwind.example"
+      aria-describedby="work-email-help"
+      data-testid="work-email"
+    />
+    <span class="field__help" id="work-email-help">
+      We use this once to derive the workplace domain and prevent duplicate
+      verification.
+    </span>
+    @if (workEmail.touched && workEmail.invalid) {
+      <span class="field__error" role="alert" data-testid="work-email-error">
+        <nrx-icon name="warning" size="sm" />
+        Enter a valid work email address.
+      </span>
+    }
+  </div>
+
+  <label class="checkbox" data-testid="work-consent-label">
+    <input
+      class="checkbox__input"
+      type="checkbox"
+      formControlName="consent"
+      data-testid="work-consent"
+    />
+    <span>
+      I explicitly consent to Narthex using this address once to verify my
+      workplace, retaining the domain and a salted hash, and discarding the
+      plaintext address afterward.
+    </span>
+  </label>
+  @if (consent.touched && consent.invalid) {
+    <span class="field__error" role="alert" data-testid="work-consent-error">
+      <nrx-icon name="warning" size="sm" />
+      Please consent to continue.
+    </span>
+  }
+
+  @if (error()) {
+    <nrx-banner kind="error" heading="Something went wrong">{{ error() }}</nrx-banner>
+  }
+
+  <button
+    class="button button--primary button--wide auth-form__submit"
+    type="submit"
+    [disabled]="submitting()"
+    data-testid="submit"
+  >
+    Send workplace code
+    <nrx-icon class="button__icon" name="mail" size="sm" />
+  </button>
+</form>
+
+<p class="auth-foot">
+  This is email OTP, not corporate SSO. Your employer is not notified and
+  receives no Narthex console or report.
+</p>

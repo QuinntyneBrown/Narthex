@@ -1,0 +1,56 @@
+// Card block, ported from the mock `.card` family and restructured as BEM.
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.card--pad {
+  padding: 22px;
+}
+
+.card--pad-lg {
+  padding: clamp(23px, 3.5vw, 34px);
+}
+
+.card--accent {
+  border-color: #d8c0b1;
+  background: linear-gradient(135deg, #fffdfa, #faf2ec);
+}
+
+.card--dark {
+  border: 0;
+  background: var(--plum-900);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.card--selected {
+  border-color: var(--plum-700);
+  box-shadow: 0 0 0 2px rgba(90, 55, 99, 0.14);
+}
+
+.card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 21px;
+}
+
+.card__header h2,
+.card__header h3 {
+  margin: 0;
+}
+
+.card__body {
+  padding: 21px;
+}
+
+.card__footer {
+  border-top: 1px solid var(--line);
+  padding: 15px 21px;
+}

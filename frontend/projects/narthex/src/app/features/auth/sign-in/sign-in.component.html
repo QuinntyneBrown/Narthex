@@ -1,0 +1,54 @@
+<div class="eyebrow">Member-owned by design</div>
+<h1>Sign in without your work account</h1>
+<p class="auth-lede">
+  Use a personal email address. Narthex sends a one-time code—there is no
+  password and no corporate sign-in record.
+</p>
+
+<nrx-banner kind="sage" heading="Your employer is not part of this">
+  No employer account, admin console, roster, or corporate SSO exists in Narthex.
+</nrx-banner>
+
+<form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="field">
+    <label class="field__label" for="personal-email">Personal email</label>
+    <input
+      class="field__control"
+      id="personal-email"
+      type="email"
+      formControlName="email"
+      autocomplete="email"
+      placeholder="you@example.com"
+      aria-describedby="personal-email-help"
+      data-testid="email"
+    />
+    <span class="field__help" id="personal-email-help">
+      Used to sign you in and, only if you choose, deliver reminders.
+    </span>
+    @if (email.touched && email.invalid) {
+      <span class="field__error" role="alert" data-testid="email-error">
+        <nrx-icon name="warning" size="sm" />
+        Enter a valid personal email address.
+      </span>
+    }
+  </div>
+
+  @if (error()) {
+    <nrx-banner kind="error" heading="Something went wrong">{{ error() }}</nrx-banner>
+  }
+
+  <button
+    class="button button--primary button--wide auth-form__submit"
+    type="submit"
+    [disabled]="submitting()"
+    data-testid="submit"
+  >
+    Email me a sign-in code
+    <nrx-icon class="button__icon" name="arrow" size="sm" />
+  </button>
+</form>
+
+<p class="auth-foot">
+  Have a group invitation? Sign in first; the invitation will be waiting
+  afterward.
+</p>

@@ -1,0 +1,78 @@
+@if (created(); as group) {
+  <header class="page-header">
+    <div class="page-header__copy">
+      <div class="eyebrow">Group created</div>
+      <h1>Your threshold is ready.</h1>
+      <p>The group is unlisted and ready to share through a private channel.</p>
+    </div>
+  </header>
+
+  <div class="group-created stack--lg">
+    <nrx-banner kind="sage" icon="check" heading="Group created">
+      You are its first Steward. The group always needs at least one Steward.
+    </nrx-banner>
+
+    <section class="card card--pad-lg card--accent" aria-labelledby="invite-title">
+      <div class="cluster cluster--between">
+        <div>
+          <span class="badge badge--clay">Private invite</span>
+          <h2 id="invite-title" class="group-created__invite-title">Bring the first people in</h2>
+        </div>
+        <nrx-icon name="mail" size="lg" />
+      </div>
+      <p class="muted">
+        Share this link through a personal channel. Do not send it from a
+        corporate calendar or mailing list.
+      </p>
+      <nrx-copy-field
+        class="group-created__copy"
+        [value]="group.inviteUrl"
+        buttonLabel="Copy link"
+        copiedLabel="Invite link copied"
+      />
+      <p class="field__help">
+        The link can be rotated by a Steward. Rotating it stops the previous link
+        from working.
+      </p>
+    </section>
+
+    <section class="card card--pad" aria-labelledby="created-summary">
+      <h2 id="created-summary">{{ group.name }}</h2>
+      <div class="group-created__list">
+        <div class="group-created__row">
+          <nrx-icon name="clock" />
+          <div>
+            <strong>{{ group.timezone }}</strong>
+            <span class="muted text-small">Default local timezone</span>
+          </div>
+        </div>
+        <div class="group-created__row">
+          <nrx-icon name="lock" />
+          <div>
+            <strong>Unlisted</strong>
+            <span class="muted text-small">Visible by invite link only</span>
+          </div>
+        </div>
+        @if (group.firstGathering; as gathering) {
+          <div class="group-created__row">
+            <nrx-icon name="calendar" />
+            <div>
+              <strong>{{ gathering.title }} · {{ gathering.startTimeLocal }}</strong>
+              <span class="muted text-small">First gathering scheduled</span>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <div class="cluster cluster--between">
+      <a class="button" [routerLink]="['/groups', group.groupId]" data-testid="go-to-overview">
+        Go to group overview
+      </a>
+      <a class="button button--primary" [routerLink]="['/groups', group.groupId, 'gatherings']">
+        View gathering schedule
+        <nrx-icon class="button__icon" name="arrow" size="sm" />
+      </a>
+    </div>
+  </div>
+}

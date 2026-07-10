@@ -1,0 +1,129 @@
+<div class="eyebrow">One last step</div>
+<h1>Keep work and prayer separate</h1>
+<p class="auth-lede">
+  Choose the personal details Narthex may use. Your verified work address is not
+  reused for your profile or notifications.
+</p>
+
+<nrx-onboarding-steps [current]="3" />
+
+<nrx-banner kind="sage" heading="Workplace verified">
+  Only the workspace identifier and a salted address hash remain. Your employer
+  has no account and cannot see your participation.
+</nrx-banner>
+
+<form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="field__row">
+    <div class="field">
+      <label class="field__label" for="display-name">Display name</label>
+      <input
+        class="field__control"
+        id="display-name"
+        formControlName="displayName"
+        autocomplete="name"
+        data-testid="display-name"
+      />
+      @if (displayName.touched && displayName.invalid) {
+        <span class="field__error" role="alert">
+          <nrx-icon name="warning" size="sm" />
+          Enter a display name.
+        </span>
+      }
+    </div>
+    <div class="field">
+      <label class="field__label" for="timezone">Timezone</label>
+      <select
+        class="field__control"
+        id="timezone"
+        formControlName="timezone"
+        data-testid="timezone"
+      >
+        @for (zone of timezones; track zone) {
+          <option [value]="zone">{{ zone }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="notification-email">
+      Personal notification email
+    </label>
+    <input
+      class="field__control"
+      id="notification-email"
+      type="email"
+      formControlName="notificationEmail"
+      autocomplete="email"
+      aria-describedby="notification-email-help"
+      data-testid="notification-email"
+    />
+    <span class="field__help" id="notification-email-help">
+      Prayer and gathering reminders never go through your employer's mail
+      servers.
+    </span>
+    @if (notificationEmail.touched && notificationEmail.invalid) {
+      <span class="field__error" role="alert">
+        <nrx-icon name="warning" size="sm" />
+        Enter a valid personal email address.
+      </span>
+    }
+  </div>
+
+  <div class="card card--pad profile__consent">
+    <h2 class="profile__consent-title">Express consent</h2>
+    <p class="text-small muted">
+      Religious belief and participation are sensitive personal information.
+      Narthex uses them only to provide the groups, gatherings, and reminders you
+      choose.
+    </p>
+    <label class="checkbox">
+      <input
+        class="checkbox__input"
+        type="checkbox"
+        formControlName="consent"
+        data-testid="consent"
+      />
+      <span>
+        I explicitly consent to Narthex processing my group membership and the
+        content I deliberately share for these stated purposes. I understand
+        fellow group members—but not my employer—may see that content.
+      </span>
+    </label>
+  </div>
+  @if (consent.touched && consent.invalid) {
+    <span class="field__error" role="alert" data-testid="consent-error">
+      <nrx-icon name="warning" size="sm" />
+      Please consent to continue.
+    </span>
+  }
+
+  <label class="checkbox">
+    <input
+      class="checkbox__input"
+      type="checkbox"
+      formControlName="reminderFifteenMinutes"
+      data-testid="reminder-15"
+    />
+    <span>Send a reminder 15 minutes before gatherings. I can change this later.</span>
+  </label>
+
+  @if (error()) {
+    <nrx-banner kind="error" heading="Something went wrong">{{ error() }}</nrx-banner>
+  }
+
+  <button
+    class="button button--primary button--wide auth-form__submit"
+    type="submit"
+    [disabled]="submitting()"
+    data-testid="submit"
+  >
+    Finish and view groups
+    <nrx-icon class="button__icon" name="arrow" size="sm" />
+  </button>
+</form>
+
+<p class="auth-foot">
+  Consent is not bundled with marketing. Review or erase your data later in
+  Privacy settings.
+</p>

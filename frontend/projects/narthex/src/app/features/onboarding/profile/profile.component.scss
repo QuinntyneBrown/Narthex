@@ -1,0 +1,13 @@
+// Profile page. Most styling comes from the shared auth system and global
+// blocks; only the express-consent card needs local spacing.
+:host {
+  display: block;
+}
+
+.profile__consent {
+  margin-top: 20px;
+}
+
+.profile__consent-title {
+  font-size: 1.15rem;
+}

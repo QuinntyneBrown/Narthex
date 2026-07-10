@@ -1,0 +1,37 @@
+# Local development stack for Narthex (weeks 1-3 run entirely on this).
+#   - PostgreSQL 16 holds the application schema.
+#   - Mailpit is a fake SMTP server with a web UI, so OTP and reminder mail can be inspected without ever
+#     leaving the machine (and never reaching a real work address).
+services:
+  postgres:
+    image: postgres:16
+    container_name: narthex-postgres
+    environment:
+      POSTGRES_DB: narthex
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - narthex-postgres-data:/var/lib/postgresql/data
+      # Creates the runtime (narthex_app, RLS-subject) and system (narthex_system, BYPASSRLS) roles on first
+      # init. Migrations run as the postgres owner; the app connects as narthex_app so RLS actually applies.
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d narthex"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: narthex-mailpit
+    ports:
+      - "1025:1025" # SMTP
+      - "8025:8025" # Web UI + REST API
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
+
+volumes:
+  narthex-postgres-data:

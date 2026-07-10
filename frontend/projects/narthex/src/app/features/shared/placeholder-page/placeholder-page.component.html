@@ -1,0 +1,22 @@
+<header class="page-header">
+  <div class="page-header__copy">
+    <div class="eyebrow">{{ eyebrow() }}</div>
+    <h1>{{ heading() }}</h1>
+    <p>{{ description() }}</p>
+  </div>
+</header>
+
+<div class="card">
+  <div class="empty-state">
+    <div class="empty-state__content">
+      <div class="empty-state__icon">
+        <nrx-icon [name]="icon()" size="lg" />
+      </div>
+      <h2>Arriving in a later milestone</h2>
+      <p>
+        This part of Narthex is scaffolded. The Week-1 foundation wires up the
+        shell, routing, and auth; this screen is built out in a following week.
+      </p>
+    </div>
+  </div>
+</div>

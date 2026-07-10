@@ -1,0 +1,60 @@
+<div class="eyebrow">Personal account · Step 1 of 3</div>
+<h1>Check your personal inbox</h1>
+<p class="auth-lede">
+  Enter the six-digit code sent to {{ maskedEmail }}. This signs you into
+  Narthex, not your employer's systems.
+</p>
+
+<form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="field">
+    <span class="field__label" id="sign-in-code-label">Verification code</span>
+    <nrx-otp-input
+      formControlName="code"
+      idPrefix="sign-in-code"
+      ariaLabel="Six-digit sign-in code"
+      describedBy="sign-in-code-help"
+      (completed)="submit()"
+    />
+    <span class="field__help" id="sign-in-code-help">
+      Paste or type all six digits. Each code can be used once.
+    </span>
+  </div>
+
+  @if (error()) {
+    <nrx-banner kind="error" heading="That code did not work">{{ error() }}</nrx-banner>
+  }
+
+  <button
+    class="button button--primary button--wide auth-form__submit"
+    type="submit"
+    [disabled]="submitting()"
+    data-testid="submit"
+  >
+    Verify personal account
+    <nrx-icon class="button__icon" name="arrow" size="sm" />
+  </button>
+</form>
+
+<div class="auth-form__actions">
+  <a class="button button--ghost button--small" routerLink="/sign-in">Use another email</a>
+  <button
+    class="button button--ghost button--small"
+    type="button"
+    [disabled]="resendIn() > 0"
+    (click)="resend()"
+    data-testid="resend"
+  >
+    @if (resendIn() > 0) {
+      Resend in {{ resendIn() }}s
+    } @else {
+      Send a new code
+    }
+  </button>
+</div>
+
+<p class="auth-status" role="status" aria-live="polite">{{ status() }}</p>
+
+<p class="auth-foot">
+  Narthex does not support corporate SSO. That keeps participation out of
+  employer sign-in logs.
+</p>

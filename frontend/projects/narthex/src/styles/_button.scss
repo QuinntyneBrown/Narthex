@@ -1,0 +1,100 @@
+// Button block, ported from the mock `.btn` family and restructured as BEM.
+// `.button` is the block; visual variants are `--modifier`s; the leading glyph
+// is the `__icon` element.
+
+.button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 1px 1px rgba(43, 24, 48, 0.03);
+}
+
+.button:hover {
+  border-color: #aa9aa6;
+  background: #fcfaf7;
+  color: var(--plum-900);
+}
+
+.button--primary {
+  border-color: var(--plum-900);
+  background: var(--plum-900);
+  color: #fff;
+}
+
+.button--primary:hover {
+  background: var(--plum-800);
+  color: #fff;
+}
+
+.button--clay {
+  border-color: var(--clay-dark);
+  background: var(--clay);
+  color: #fff;
+}
+
+.button--clay:hover {
+  background: var(--clay-dark);
+  color: #fff;
+}
+
+.button--danger {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+
+.button--danger:hover {
+  background: var(--red-dark);
+  color: #fff;
+}
+
+.button--ghost {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+
+.button--ghost:hover {
+  background: rgba(73, 43, 81, 0.06);
+  color: var(--plum-900);
+}
+
+.button--soft {
+  border-color: transparent;
+  background: var(--plum-50);
+  color: var(--plum-800);
+}
+
+.button--wide {
+  width: 100%;
+}
+
+.button--small {
+  min-height: 33px;
+  padding: 6px 10px;
+  font-size: 0.76rem;
+}
+
+.button[disabled],
+.button--disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.button__icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}

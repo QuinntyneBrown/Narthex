@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+.overview__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.8fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.overview__next-title {
+  margin-top: 14px;
+}
+
+.overview__view {
+  margin-top: 18px;
+  justify-self: start;
+}
+
+.overview__aside {
+  display: grid;
+  gap: 14px;
+}
+
+.overview__aside-title {
+  margin-top: 12px;
+}
+
+.overview__cancellation {
+  margin-top: 18px;
+}
+
+.overview__cancellation-banner {
+  display: block;
+  margin-top: 14px;
+}
+
+@media (max-width: 760px) {
+  .overview__grid {
+    grid-template-columns: 1fr;
+  }
+}

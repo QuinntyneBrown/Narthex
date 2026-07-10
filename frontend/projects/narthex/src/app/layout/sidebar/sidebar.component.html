@@ -1,0 +1,102 @@
+<aside class="sidebar">
+  <nrx-brand class="sidebar__brand" [onDark]="true" link="/groups" />
+
+  <button class="sidebar__workspace" type="button">
+    <span class="sidebar__glyph">{{ workspaceGlyph() }}</span>
+    <span class="sidebar__workspace-copy">
+      <strong>{{ workspaceName() }}</strong>
+      <span>{{ workspaceSubtitle() }}</span>
+    </span>
+    <nrx-icon name="down" size="sm" />
+  </button>
+
+  @if (group(); as current) {
+    <div class="sidebar__label">Group</div>
+    <nav class="sidebar__nav" aria-label="Group navigation">
+      <a
+        class="sidebar__link"
+        routerLinkActive="sidebar__link--active"
+        [routerLink]="['/groups', current.groupId]"
+        [routerLinkActiveOptions]="{ exact: true }"
+        data-testid="nav-overview"
+      >
+        <nrx-icon name="home" />
+        <span>Overview</span>
+      </a>
+      <a
+        class="sidebar__link"
+        routerLinkActive="sidebar__link--active"
+        [routerLink]="['/groups', current.groupId, 'gatherings']"
+        data-testid="nav-gatherings"
+      >
+        <nrx-icon name="calendar" />
+        <span>Gatherings</span>
+      </a>
+    </nav>
+
+    @if (isSteward()) {
+      <div class="sidebar__label">Steward</div>
+      <nav class="sidebar__nav" aria-label="Group management">
+        <a
+          class="sidebar__link"
+          routerLinkActive="sidebar__link--active"
+          [routerLink]="['/groups', current.groupId, 'members']"
+          data-testid="nav-members"
+        >
+          <nrx-icon name="users" />
+          <span>Members</span>
+        </a>
+        <a
+          class="sidebar__link"
+          routerLinkActive="sidebar__link--active"
+          [routerLink]="['/groups', current.groupId, 'settings']"
+          data-testid="nav-group-settings"
+        >
+          <nrx-icon name="settings" />
+          <span>Group settings</span>
+        </a>
+      </nav>
+    }
+  }
+
+  <div class="sidebar__spacer"></div>
+
+  <nav class="sidebar__nav" aria-label="Account navigation">
+    <a
+      class="sidebar__link"
+      routerLinkActive="sidebar__link--active"
+      routerLink="/groups"
+      [routerLinkActiveOptions]="{ exact: true }"
+      data-testid="nav-all-groups"
+    >
+      <nrx-icon name="grid" />
+      <span>All groups</span>
+    </a>
+    <a
+      class="sidebar__link"
+      routerLinkActive="sidebar__link--active"
+      routerLink="/settings/notifications"
+      data-testid="nav-notifications"
+    >
+      <nrx-icon name="bell" />
+      <span>Notifications</span>
+    </a>
+    <a
+      class="sidebar__link"
+      routerLinkActive="sidebar__link--active"
+      routerLink="/settings/privacy"
+      data-testid="nav-privacy"
+    >
+      <nrx-icon name="shield" />
+      <span>Privacy</span>
+    </a>
+  </nav>
+
+  <div class="sidebar__foot">
+    <span class="sidebar__avatar">{{ userInitials() }}</span>
+    <span class="sidebar__user">
+      <strong>{{ userName() }}</strong>
+      <span>Personal account</span>
+    </span>
+  </div>
+</aside>

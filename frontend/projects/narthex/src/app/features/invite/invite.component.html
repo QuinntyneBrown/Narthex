@@ -1,0 +1,72 @@
+@if (loading()) {
+  <div class="eyebrow">Unlisted · Invite only</div>
+  <h1>Checking your invitation…</h1>
+  <p class="auth-lede" role="status">One moment while we look up this private link.</p>
+} @else if (unavailable()) {
+  <div class="eyebrow">Invitation</div>
+  <h1>This invitation isn't available</h1>
+  <p class="auth-lede">
+    The link may be incomplete or no longer current. We can't provide details
+    about a group from this link.
+  </p>
+  <nrx-banner kind="error" icon="lock" heading="Ask a steward for a current link">
+    Invalid, replaced, and expired invitations share this neutral response, so no
+    group is ever revealed.
+  </nrx-banner>
+  <p class="auth-foot">
+    <a routerLink="/groups">Back to your groups</a>
+  </p>
+} @else if (preview(); as invite) {
+  <div class="eyebrow">Unlisted · Invite only</div>
+  <h1>You're invited to {{ invite.groupName }}</h1>
+  <p class="auth-lede">A steward at your verified workplace shared this private link with you.</p>
+
+  <article class="card card--pad-lg card--accent invite__card" aria-labelledby="invite-group">
+    <div class="cluster cluster--between">
+      <span class="badge badge--plum">Unlisted group</span>
+      <span class="status status--success">Workplace verified</span>
+    </div>
+    <h2 id="invite-group" class="invite__group">{{ invite.groupName }}</h2>
+    <div class="invite__list">
+      <div class="invite__row">
+        <nrx-icon name="calendar" />
+        <div>
+          <strong>{{ invite.scheduleLabel }}</strong>
+          <span class="muted text-small">Meeting details appear after you join</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <nrx-banner kind="info" icon="lock" heading="This preview is intentionally limited">
+    Membership, attendance, room, and meeting link stay hidden until you join.
+    Only the group name and meeting schedule are shown.
+  </nrx-banner>
+
+  @if (needsWorkspace()) {
+    <nrx-banner kind="warning" icon="shield" heading="Verify your workplace to join">
+      Joining requires a verified workplace.
+      <a routerLink="/onboarding/work-email">Verify your workplace</a>, then reopen
+      this link.
+    </nrx-banner>
+  }
+
+  <div class="invite__actions">
+    <button
+      class="button button--primary button--wide"
+      type="button"
+      [disabled]="joining()"
+      (click)="join()"
+      data-testid="join-group"
+    >
+      Join this group
+      <nrx-icon class="button__icon" name="arrow" size="sm" />
+    </button>
+    <a class="button button--wide" routerLink="/groups" data-testid="not-now">Not now</a>
+  </div>
+
+  <p class="auth-foot">
+    Joining gives you the Member role. It does not add anything to your corporate
+    calendar or notify your employer.
+  </p>
+}

@@ -1,0 +1,108 @@
+<header class="page-header">
+  <div class="page-header__copy">
+    <div class="eyebrow">Steward · Group controls</div>
+    <h1>Group settings</h1>
+    <p>
+      Manage the group's identity, local timezone, and rotating invite without
+      creating employer authority.
+    </p>
+  </div>
+</header>
+
+<div class="settings stack--lg">
+  <form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="card__header">
+      <div>
+        <h2>General</h2>
+        <p class="muted text-small">These settings apply only to this group.</p>
+      </div>
+      <span class="badge badge--plum">Stewards only</span>
+    </div>
+    <div class="card__body stack--lg">
+      <div class="field">
+        <label class="field__label" for="settings-name">Group name</label>
+        <input class="field__control" id="settings-name" formControlName="name" maxlength="100" data-testid="settings-name" />
+        @if (name.touched && name.invalid) {
+          <span class="field__error" role="alert">
+            <nrx-icon name="warning" size="sm" />
+            Enter a group name of 1–100 characters.
+          </span>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" for="settings-timezone">Default timezone</label>
+        <select class="field__control" id="settings-timezone" formControlName="timezone" data-testid="settings-timezone">
+          @for (zone of timezones(); track zone) {
+            <option [value]="zone">{{ zone }}</option>
+          }
+        </select>
+        <span class="field__help">New gatherings default to this IANA timezone; existing series keep their own.</span>
+      </div>
+      @if (generalError()) {
+        <nrx-banner kind="error" heading="Something went wrong">{{ generalError() }}</nrx-banner>
+      }
+    </div>
+    <div class="card__footer cluster settings__footer">
+      <button class="button button--primary" type="submit" [disabled]="saving()" data-testid="save-settings">
+        Save changes
+      </button>
+    </div>
+    <p class="settings__status" role="status" aria-live="polite">{{ savedMessage() }}</p>
+  </form>
+
+  <section class="card" aria-labelledby="invite-settings-heading">
+    <div class="card__header">
+      <div>
+        <h2 id="invite-settings-heading">Rotating invite</h2>
+        <p class="muted text-small">Share through a personal channel, never a corporate distribution list.</p>
+      </div>
+      <span class="status status--success">Active</span>
+    </div>
+    <div class="card__body">
+      @if (rotatedUrl(); as url) {
+        <nrx-copy-field [value]="url" buttonLabel="Copy" copiedLabel="Invite link copied" />
+      } @else {
+        <p class="muted text-small">
+          Rotate to generate a fresh shareable link. The current link is not shown
+          here — rotating issues a new one and invalidates the previous link
+          immediately.
+        </p>
+      }
+      <div class="cluster cluster--between settings__rotate">
+        <span class="field__help">Rotating invalidates the current link immediately (L2-008).</span>
+        <button class="button" type="button" (click)="rotateInvite()" data-testid="rotate-invite">
+          Rotate link
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card card--pad" aria-labelledby="stewardship-heading">
+    <div class="cluster cluster--between">
+      <div>
+        <h2 id="stewardship-heading">Stewardship</h2>
+        <p class="muted text-small">A Steward may leave only when another active Steward remains.</p>
+      </div>
+    </div>
+    <div class="divider settings__divider"></div>
+    <div class="setting-row cluster cluster--between">
+      <div>
+        <strong>Leave this group</strong>
+        <span class="muted text-small">You will lose access to its gatherings and content.</span>
+      </div>
+      <button class="button button--danger" type="button" (click)="leaveGroup()" data-testid="leave-group">
+        Leave group
+      </button>
+    </div>
+    @if (leaveError()) {
+      <nrx-banner class="settings__leave-error" kind="warning" icon="shield" heading="A successor is required first">
+        {{ leaveError() }}
+      </nrx-banner>
+    }
+  </section>
+
+  <nrx-banner kind="sage" icon="lock" heading="No workplace administrator">
+    The workplace has no account, console, roster, export, analytics, or control
+    over this group.
+  </nrx-banner>
+</div>

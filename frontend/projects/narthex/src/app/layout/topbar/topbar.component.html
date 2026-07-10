@@ -1,0 +1,22 @@
+<header class="topbar">
+  <div class="topbar__breadcrumb">
+    <span>{{ workspaceName() }}</span>
+    <nrx-icon name="chevron" size="sm" />
+    <strong>{{ groupName() }}</strong>
+  </div>
+
+  <div class="topbar__actions">
+    <span class="privacy-pill">
+      <nrx-icon name="lock" size="sm" />
+      <span class="privacy-pill__label">Private from your employer</span>
+    </span>
+    <button
+      class="button button--ghost button--small"
+      type="button"
+      (click)="signOut()"
+      data-testid="sign-out"
+    >
+      Sign out
+    </button>
+  </div>
+</header>

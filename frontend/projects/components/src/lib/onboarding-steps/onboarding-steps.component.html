@@ -1,0 +1,22 @@
+<nav class="onboarding-steps" aria-label="Onboarding progress">
+  @for (step of steps(); track step.number; let last = $last) {
+    <span
+      class="onboarding-steps__step"
+      [class.onboarding-steps__step--done]="step.state === 'done'"
+      [class.onboarding-steps__step--current]="step.state === 'current'"
+      [attr.aria-current]="step.state === 'current' ? 'step' : null"
+    >
+      <span class="onboarding-steps__number" aria-hidden="true">
+        @if (step.state === 'done') {
+          <nrx-icon name="check" size="sm" />
+        } @else {
+          {{ step.number }}
+        }
+      </span>
+      <span class="onboarding-steps__label">{{ step.label }}</span>
+    </span>
+    @if (!last) {
+      <span class="onboarding-steps__line" aria-hidden="true"></span>
+    }
+  }
+</nav>

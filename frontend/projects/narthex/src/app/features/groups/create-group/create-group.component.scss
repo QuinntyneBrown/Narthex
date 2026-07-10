@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+.create-group {
+  display: grid;
+  gap: 24px;
+  width: min(850px, 100%);
+}
+
+.create-group__section {
+  margin: 0;
+}
+
+.create-group__divider {
+  margin: 16px 0;
+}

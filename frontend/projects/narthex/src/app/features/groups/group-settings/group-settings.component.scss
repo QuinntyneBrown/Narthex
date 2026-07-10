@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+.settings {
+  width: min(850px, 100%);
+}
+
+.settings__footer {
+  justify-content: flex-end;
+}
+
+.settings__status {
+  min-height: 1rem;
+  margin: 0 21px 15px;
+  color: var(--sage);
+  font-size: 0.76rem;
+  font-weight: 650;
+  text-align: right;
+}
+
+.settings__status:empty {
+  margin: 0;
+}
+
+.settings__rotate {
+  margin-top: 13px;
+}
+
+.settings__divider {
+  margin: 18px 0;
+}
+
+.settings__leave-error {
+  display: block;
+  margin-top: 16px;
+}
+
+.setting-row {
+  gap: 22px;
+}

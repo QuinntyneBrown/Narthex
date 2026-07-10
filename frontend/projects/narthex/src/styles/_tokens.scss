@@ -1,0 +1,57 @@
+// Design tokens ported from docs/html-mocks/assets/styles.css.
+// Exposed as CSS custom properties so every component stylesheet — including
+// those compiled inside the @narthex/components library — can reference them
+// at runtime without a compile-time SCSS dependency.
+
+:root {
+  color-scheme: light;
+
+  // Ink & text
+  --ink: #241f24;
+  --muted: #6e666e;
+  --subtle: #8e858c;
+
+  // Plum (primary brand)
+  --plum-950: #2b1830;
+  --plum-900: #38203e;
+  --plum-800: #492b51;
+  --plum-700: #5a3763;
+  --plum-100: #eee5f0;
+  --plum-50: #f7f2f8;
+
+  // Accent hues
+  --clay: #a85f38;
+  --clay-dark: #884424;
+  --clay-soft: #f4e4d9;
+  --sage: #486557;
+  --sage-soft: #e7efea;
+  --amber: #9c6817;
+  --amber-soft: #fff2d8;
+  --red: #a83e3e;
+  --red-dark: #842d2d;
+  --red-soft: #fae7e5;
+  --blue: #315f7a;
+  --blue-soft: #e4f0f5;
+
+  // Surfaces
+  --paper: #f4f0e9;
+  --paper-deep: #e9e2d8;
+  --surface: #fffdfa;
+  --surface-raised: #ffffff;
+  --line: #ded6cd;
+  --line-strong: #c8bdb3;
+
+  // Elevation
+  --shadow-sm: 0 1px 2px rgba(43, 24, 48, 0.07), 0 4px 16px rgba(43, 24, 48, 0.04);
+  --shadow-md: 0 16px 42px rgba(43, 24, 48, 0.14), 0 2px 8px rgba(43, 24, 48, 0.08);
+  --shadow-lg: 0 30px 80px rgba(43, 24, 48, 0.2);
+
+  // Radii
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+
+  // Typography
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}

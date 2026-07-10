@@ -1,0 +1,81 @@
+// Badge and status blocks, ported from the mock `.badge`/`.status` family and
+// restructured as BEM. `.status` carries a leading dot so state is not conveyed
+// by colour alone (WCAG 2.2, L2-037 c4).
+
+.badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  background: #eee9e5;
+  color: #5f565b;
+  padding: 4px 8px;
+  font-size: 0.69rem;
+  font-weight: 760;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.badge--plum {
+  background: var(--plum-100);
+  color: var(--plum-800);
+}
+
+.badge--sage {
+  background: var(--sage-soft);
+  color: #365445;
+}
+
+.badge--clay {
+  background: var(--clay-soft);
+  color: var(--clay-dark);
+}
+
+.badge--amber {
+  background: var(--amber-soft);
+  color: #774c09;
+}
+
+.badge--red {
+  background: var(--red-soft);
+  color: var(--red-dark);
+}
+
+.status {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  background: #eee9e5;
+  color: #5f565b;
+  padding: 4px 8px;
+  font-size: 0.69rem;
+  font-weight: 760;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status--success {
+  background: var(--sage-soft);
+  color: #365445;
+}
+
+.status--warning {
+  background: var(--amber-soft);
+  color: #774c09;
+}
+
+.status--error {
+  background: var(--red-soft);
+  color: var(--red-dark);
+}

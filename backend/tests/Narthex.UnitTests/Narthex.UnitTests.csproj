@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Narthex.Domain\Narthex.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Narthex.Application\Narthex.Application.csproj" />
+    <ProjectReference Include="..\..\src\Narthex.Infrastructure\Narthex.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="NodaTime" />
+  </ItemGroup>
+
+</Project>

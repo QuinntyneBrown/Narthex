@@ -1,0 +1,173 @@
+<header class="page-header">
+  <div class="page-header__copy">
+    <div class="eyebrow">Workspace · Northwind Aerospace</div>
+    <h1>Create a workplace prayer group</h1>
+    <p>
+      Start a member-owned group for colleagues at your verified workplace. The
+      workplace is a discovery boundary, not an administrator.
+    </p>
+  </div>
+</header>
+
+<form class="create-group" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <nrx-banner kind="info" icon="lock" heading="Private from your employer">
+    Your employer is not notified, cannot administer this group, and cannot see
+    its membership or content.
+  </nrx-banner>
+
+  <section class="card create-group__section">
+    <div class="card__header">
+      <div>
+        <h2>Group details</h2>
+        <p class="muted text-small">You will become this group's first Steward.</p>
+      </div>
+      <span class="badge badge--plum">Steward</span>
+    </div>
+    <div class="card__body stack--lg">
+      <div class="field">
+        <label class="field__label" for="group-name">Group name</label>
+        <input
+          class="field__control"
+          id="group-name"
+          formControlName="name"
+          autocomplete="off"
+          maxlength="100"
+          data-testid="group-name"
+        />
+        <span class="field__help">Visible only to members of this group.</span>
+        @if (name.touched && name.invalid) {
+          <span class="field__error" role="alert" data-testid="group-name-error">
+            <nrx-icon name="warning" size="sm" />
+            Enter a group name of 1–100 characters.
+          </span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="group-timezone">Group timezone</label>
+        <select class="field__control" id="group-timezone" formControlName="timezone" data-testid="group-timezone">
+          @for (zone of timezones; track zone) {
+            <option [value]="zone">{{ zone }}</option>
+          }
+        </select>
+        <span class="field__help">
+          Gathering times stay fixed to the local wall clock when daylight-saving
+          time changes.
+        </span>
+      </div>
+
+      <nrx-banner kind="plum" icon="lock" heading="Unlisted, always">
+        Every group is reachable by its rotating invite link only. It is never
+        listed, searchable, or enumerable inside the workplace.
+      </nrx-banner>
+
+      <section class="card card--pad card--accent" aria-labelledby="first-gathering-heading">
+        <div class="cluster cluster--between">
+          <div>
+            <h2 id="first-gathering-heading">
+              First gathering <span class="field__optional">· optional</span>
+            </h2>
+            <p class="muted text-small">
+              Include Morning Prayer now to finish setup in one short flow.
+            </p>
+          </div>
+          <label class="checkbox">
+            <input
+              class="checkbox__input"
+              type="checkbox"
+              formControlName="includeFirstGathering"
+              data-testid="include-gathering"
+            />
+            <span>Include</span>
+          </label>
+        </div>
+
+        @if (form.controls.includeFirstGathering.value) {
+          <div class="divider create-group__divider"></div>
+          <div formGroupName="gathering" class="stack--lg">
+            <div class="field__row">
+              <div class="field">
+                <label class="field__label" for="gathering-title">Title</label>
+                <input class="field__control" id="gathering-title" formControlName="title" data-testid="gathering-title" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="gathering-recurrence">Recurrence</label>
+                <select class="field__control" id="gathering-recurrence" formControlName="recurrencePreset" data-testid="gathering-recurrence">
+                  <option [value]="RecurrencePreset.Weekdays">Every weekday</option>
+                  <option [value]="RecurrencePreset.MonWedFri">Mon/Wed/Fri</option>
+                </select>
+                <span class="field__help">The full recurrence editor is available after creation.</span>
+              </div>
+            </div>
+
+            <div class="field__row">
+              <div class="field">
+                <label class="field__label" for="gathering-date">First date</label>
+                <input class="field__control" id="gathering-date" type="date" formControlName="firstDate" data-testid="gathering-date" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="gathering-time">Local start time</label>
+                <input class="field__control" id="gathering-time" type="time" formControlName="startTimeLocal" data-testid="gathering-time" />
+              </div>
+            </div>
+
+            <div class="field__row">
+              <div class="field">
+                <label class="field__label" for="gathering-duration">Duration (minutes)</label>
+                <input class="field__control" id="gathering-duration" type="number" min="5" step="5" formControlName="durationMinutes" data-testid="gathering-duration" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="gathering-location">Location type</label>
+                <select class="field__control" id="gathering-location" formControlName="locationType" data-testid="gathering-location">
+                  <option [value]="LocationType.InPerson">In person</option>
+                  <option [value]="LocationType.Virtual">Virtual</option>
+                  <option [value]="LocationType.Hybrid">Hybrid</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field__row">
+              <div class="field">
+                <label class="field__label" for="gathering-room">Room or place</label>
+                <input class="field__control" id="gathering-room" formControlName="room" data-testid="gathering-room" />
+                @if (gathering.controls.room.touched && gathering.controls.room.invalid) {
+                  <span class="field__error" role="alert">
+                    <nrx-icon name="warning" size="sm" />
+                    A room or place is required for in-person and hybrid gatherings.
+                  </span>
+                }
+              </div>
+              <div class="field">
+                <label class="field__label" for="gathering-url">Meeting URL</label>
+                <input class="field__control" id="gathering-url" type="url" formControlName="meetingUrl" data-testid="gathering-url" />
+                @if (gathering.controls.meetingUrl.touched && gathering.controls.meetingUrl.invalid) {
+                  <span class="field__error" role="alert" data-testid="gathering-url-error">
+                    <nrx-icon name="warning" size="sm" />
+                    An https meeting URL is required for virtual and hybrid gatherings.
+                  </span>
+                }
+              </div>
+            </div>
+
+            <nrx-banner kind="info" icon="clock" heading="Timezone inherited from the group">
+              Occurrences stay at the local wall-clock time in the group's IANA
+              zone across daylight-saving changes.
+            </nrx-banner>
+          </div>
+        }
+      </section>
+    </div>
+
+    <div class="card__footer cluster cluster--between">
+      <a class="button button--ghost" routerLink="/groups">Cancel</a>
+      <button class="button button--primary" type="submit" [disabled]="submitting()" data-testid="submit">
+        Create group
+        <nrx-icon class="button__icon" name="arrow" size="sm" />
+      </button>
+    </div>
+  </section>
+
+  @if (error()) {
+    <nrx-banner kind="error" heading="Something went wrong">{{ error() }}</nrx-banner>
+  }
+</form>

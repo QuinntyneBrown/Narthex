@@ -1,0 +1,46 @@
+// Invite preview renders inside the auth panel; most styling comes from the
+// shared auth system and global blocks.
+:host {
+  display: block;
+}
+
+.invite__card {
+  margin-top: 20px;
+}
+
+.invite__group {
+  margin-top: 18px;
+}
+
+.invite__list {
+  margin-top: 18px;
+}
+
+.invite__row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.invite__row strong,
+.invite__row span {
+  display: block;
+}
+
+.invite__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+nrx-banner {
+  display: block;
+  margin-top: 16px;
+}
+
+@media (max-width: 480px) {
+  .invite__actions {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,60 @@
+<div class="eyebrow">Private workplace verification</div>
+<h1>Enter your workplace code</h1>
+<p class="auth-lede">
+  We sent a six-digit code to {{ maskedEmail }}. The address is masked here and
+  discarded after verification.
+</p>
+
+<nrx-onboarding-steps [current]="2" />
+
+<form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="field">
+    <span class="field__label" id="work-code-label">Newest verification code</span>
+    <nrx-otp-input
+      formControlName="code"
+      idPrefix="work-code"
+      ariaLabel="Six-digit workplace verification code"
+      describedBy="work-code-help"
+      (completed)="submit()"
+    />
+    <span class="field__help" id="work-code-help">
+      Successful verification creates or joins the workspace for {{ domain }}. It
+      grants no administrative rights.
+    </span>
+  </div>
+
+  @if (error()) {
+    <nrx-banner kind="error" heading="The previous code did not match">{{ error() }}</nrx-banner>
+  }
+
+  <button
+    class="button button--primary button--wide auth-form__submit"
+    type="submit"
+    [disabled]="submitting()"
+    data-testid="submit"
+  >
+    Verify {{ domain }}
+    <nrx-icon class="button__icon" name="arrow" size="sm" />
+  </button>
+</form>
+
+<div class="auth-form__actions">
+  <a class="button button--ghost button--small" routerLink="/onboarding/work-email">
+    Change address
+  </a>
+  <button
+    class="button button--ghost button--small"
+    type="button"
+    [disabled]="resendIn() > 0"
+    (click)="resend()"
+    data-testid="resend"
+  >
+    @if (resendIn() > 0) {
+      Resend in {{ resendIn() }}s
+    } @else {
+      Send again
+    }
+  </button>
+</div>
+
+<p class="auth-status" role="status" aria-live="polite">{{ status() }}</p>

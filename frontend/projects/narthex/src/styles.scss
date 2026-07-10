@@ -1,0 +1,14 @@
+// Narthex global stylesheet.
+// Design tokens + base + BEM design-system blocks ported from
+// docs/html-mocks/assets/styles.css. Component-specific visual patterns live in
+// each component's own BEM stylesheet; only broadly shared primitives are here.
+
+@use "styles/tokens";
+@use "styles/base";
+@use "styles/layout";
+@use "styles/page";
+@use "styles/button";
+@use "styles/field";
+@use "styles/card";
+@use "styles/badge";
+@use "styles/auth";

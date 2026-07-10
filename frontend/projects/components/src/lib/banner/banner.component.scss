@@ -1,0 +1,58 @@
+// Banner block, ported from the mock `.banner` family and restructured as BEM.
+:host {
+  display: block;
+}
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid #d2c4d6;
+  border-radius: 11px;
+  background: var(--plum-50);
+  color: #49384c;
+  padding: 13px 15px;
+}
+
+.banner--sage {
+  border-color: #c6d8ce;
+  background: var(--sage-soft);
+  color: #345043;
+}
+
+.banner--warning {
+  border-color: #ead19e;
+  background: var(--amber-soft);
+  color: #65450e;
+}
+
+.banner--error {
+  border-color: #e5bab7;
+  background: var(--red-soft);
+  color: #7d2d2d;
+}
+
+.banner--info {
+  border-color: #c5dbe5;
+  background: var(--blue-soft);
+  color: #284f65;
+}
+
+.banner__icon {
+  margin-top: 1px;
+}
+
+.banner__copy {
+  min-width: 0;
+}
+
+.banner__title {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.86rem;
+}
+
+.banner__body {
+  margin: 0;
+  font-size: 0.8rem;
+}

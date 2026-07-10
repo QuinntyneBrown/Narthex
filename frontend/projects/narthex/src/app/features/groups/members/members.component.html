@@ -1,0 +1,90 @@
+<header class="page-header">
+  <div class="page-header__copy">
+    <div class="eyebrow">Stewardship</div>
+    <h1>Members</h1>
+    <p>Manage belonging and succession without reproducing an employer org chart.</p>
+  </div>
+</header>
+
+<nrx-banner kind="warning" icon="warning" heading="A group must always have a Steward">
+  The last Steward cannot leave or be removed without first promoting a successor.
+  A group may have several Stewards.
+</nrx-banner>
+
+@if (loading()) {
+  <p class="members__status muted" role="status">Loading members…</p>
+} @else if (failed()) {
+  <nrx-banner kind="error" heading="This page isn't available">
+    You may not have access, or the content may no longer be available.
+  </nrx-banner>
+} @else {
+  <section class="card members__card" aria-labelledby="member-list-heading">
+    <div class="card__header">
+      <div>
+        <h2 id="member-list-heading">{{ members().length }} active member(s)</h2>
+        <p class="muted text-small">Only two roles exist: Member and Steward.</p>
+      </div>
+      <div class="cluster">
+        <span class="badge badge--plum">{{ stewardCount() }} Steward</span>
+        <span class="badge">{{ memberCount() }} Member</span>
+      </div>
+    </div>
+    <div class="card__body">
+      <ul class="members__list" data-testid="members-list">
+        @for (member of members(); track member.userId) {
+          <li class="members__row" data-testid="member-row">
+            <span class="members__avatar">{{ initials(member.displayName) }}</span>
+            <div class="members__name">
+              <strong>
+                {{ member.displayName }}
+                @if (member.isSelf) {
+                  <span class="badge badge--sage">You</span>
+                }
+              </strong>
+              <span class="muted text-small">Joined {{ member.joinedOnUtc | date: 'longDate' }}</span>
+            </div>
+            <span
+              class="badge"
+              [class.badge--plum]="member.role === GroupRole.Steward"
+            >
+              {{ member.role }}
+            </span>
+            @if (isSteward() && !member.isSelf) {
+              <div class="cluster members__actions">
+                @if (member.role === GroupRole.Member) {
+                  <button
+                    class="button button--small"
+                    type="button"
+                    disabled
+                    title="Available in the next update"
+                    data-testid="promote"
+                  >
+                    Promote
+                  </button>
+                }
+                <button
+                  class="button button--ghost button--small"
+                  type="button"
+                  disabled
+                  title="Available in the next update"
+                  aria-label="Remove member"
+                  data-testid="remove"
+                >
+                  <nrx-icon name="logout" size="sm" />
+                </button>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  @if (isSteward()) {
+    <p class="members__note muted text-small">
+      Promoting and removing members is enabled in the next update. The rotating
+      invite link is managed in
+      <a [routerLink]="['/groups', groupId, 'settings']">Group settings</a>.
+    </p>
+  }
+}

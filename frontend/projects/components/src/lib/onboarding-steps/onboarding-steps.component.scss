@@ -1,0 +1,74 @@
+// Onboarding steps block, ported from the mock `.steps` rules and restructured
+// as BEM.
+.onboarding-steps {
+  display: flex;
+  align-items: center;
+  margin-bottom: 27px;
+}
+
+.onboarding-steps__step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--subtle);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.onboarding-steps__step--current {
+  color: var(--plum-800);
+}
+
+.onboarding-steps__step--done {
+  color: var(--sage);
+}
+
+.onboarding-steps__number {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.onboarding-steps__step--current .onboarding-steps__number {
+  border-color: var(--plum-800);
+  background: var(--plum-800);
+  color: #fff;
+}
+
+.onboarding-steps__step--done .onboarding-steps__number {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+}
+
+.onboarding-steps__line {
+  width: clamp(25px, 7vw, 70px);
+  height: 1px;
+  background: var(--line-strong);
+  margin: 0 9px;
+}
+
+@media (max-width: 420px) {
+  .onboarding-steps {
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .onboarding-steps__step {
+    width: 72px;
+    flex: 0 1 72px;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .onboarding-steps__line {
+    width: 18px;
+    flex: 0 1 18px;
+    margin: 12px 2px 0;
+  }
+}

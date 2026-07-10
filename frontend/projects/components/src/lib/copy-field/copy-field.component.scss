@@ -1,0 +1,41 @@
+// Copy-field block, ported from the mock `.copy-field` / `.copy-value` rules.
+:host {
+  display: block;
+}
+
+.copy-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px;
+}
+
+.copy-field__value {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: #f8f5f1;
+  padding: 10px 12px;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  align-self: center;
+}
+
+.copy-field__button {
+  white-space: nowrap;
+}
+
+.copy-field__status {
+  display: block;
+  min-height: 1rem;
+  margin-top: 6px;
+  color: var(--sage);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.copy-field__status:empty {
+  margin-top: 0;
+}

@@ -1,0 +1,17 @@
+<div class="copy-field">
+  <span class="copy-field__value" data-testid="copy-value">{{ value() }}</span>
+  <button
+    class="button copy-field__button"
+    type="button"
+    (click)="copy()"
+    data-testid="copy-button"
+  >
+    <nrx-icon class="button__icon" name="copy" size="sm" />
+    {{ buttonLabel() }}
+  </button>
+</div>
+<span class="copy-field__status" role="status" aria-live="polite">
+  @if (copied()) {
+    {{ copiedLabel() }}
+  }
+</span>
